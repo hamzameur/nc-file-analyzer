@@ -1,0 +1,12 @@
+services:
+  nc_file_agent:
+    build: .
+    ports:
+      - "8001:8001"
+    env_file:
+      - .env
+    restart: always
+    volumes:
+      - ./data:/nc_file_agent/data
+    environment:
+      DATA_PATH: /nc_file_agent/data
